@@ -1,0 +1,13 @@
+'use strict';
+const en=document.documentElement.lang==='en';
+const ui=en?{open:'Open navigation menu',close:'Close navigation menu',subject:'U.S. warehousing & fulfillment enquiry | ',intro:'Jiacheng Global warehousing & fulfillment enquiry',name:'Name',company:'Company',wechat:'WeChat',phone:'Phone',email:'Email',platform:'Sales channels',message:'Requirements',empty:'Not provided',copied:'Copied. Paste the enquiry into your email and send it.',manual:'Select the text and use your device’s Copy command.'}:{open:'打开导航菜单',close:'关闭导航菜单',subject:'美国仓储与履约咨询｜',intro:'Jiacheng Global 仓储与履约咨询',name:'姓名',company:'公司',wechat:'微信',phone:'电话',email:'Email',platform:'销售平台',message:'业务需求',empty:'未填写',copied:'已复制，请粘贴到邮件中发送。',manual:'请长按选中内容，或使用复制快捷键复制。'};
+const toggle=document.querySelector('.menu-toggle');
+const navigation=document.querySelector('#navigation');
+function closeMenu(){navigation?.classList.remove('open');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label',ui.open);}
+toggle?.addEventListener('click',()=>{const expanded=toggle.getAttribute('aria-expanded')==='true';navigation.classList.toggle('open',!expanded);toggle.setAttribute('aria-expanded',String(!expanded));toggle.setAttribute('aria-label',expanded?ui.open:ui.close);});
+navigation?.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&navigation?.classList.contains('open')){closeMenu();toggle.focus();}});
+document.addEventListener('click',e=>{if(!e.target.closest('.header'))closeMenu();});
+const form=document.querySelector('#quote-form');
+form?.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const entries=['name','company','wechat','phone','email'];const content=[ui.intro,'',...entries.map(key=>`${ui[key]}: ${data.get(key)||ui.empty}`),`${ui.platform}: ${data.getAll('platform').join(', ')||ui.empty}`,'',ui.message+':',data.get('message')].join('\n');document.querySelector('#draft-content').value=content;document.querySelector('#send-email').href='mailto:info@jiachengglobal.com?subject='+encodeURIComponent(ui.subject+data.get('name'))+'&body='+encodeURIComponent(content);document.querySelector('#email-draft').hidden=false;document.querySelector('#draft-title').focus();document.querySelector('#copy-status').textContent='';});
+document.querySelector('#copy-draft')?.addEventListener('click',async()=>{const text=document.querySelector('#draft-content');const status=document.querySelector('#copy-status');try{await navigator.clipboard.writeText(text.value);status.textContent=ui.copied;}catch{text.focus();text.select();status.textContent=ui.manual;}});

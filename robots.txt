@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jerrysun12.github.io/jiacheng-global-website/sitemap.xml
