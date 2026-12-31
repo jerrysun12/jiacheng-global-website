@@ -28,15 +28,6 @@ main p strong{font-weight:650;color:var(--navy)}.hero-copy>p{line-height:1.9}.se
  .service-visual img{aspect-ratio:1.5}
 }
 
-/* Keep the image credit in view beside the location and capacity information. */
-.hero-visual .warehouse-photo figcaption{padding:10px 0 50px}
-.warehouse-lead>.warehouse-photo img{height:calc(100% - 36px)}
-.warehouse-lead>.warehouse-photo figcaption{position:absolute;bottom:6px}
-@media(max-width:680px){
- .warehouse-lead>.warehouse-photo img{height:auto}
- .warehouse-lead>.warehouse-photo figcaption{position:static;padding-bottom:14px}
-}
-
 /* Show the full warehouse frontage in the wide homepage banner. */
 .hero-visual .warehouse-photo img {
   height: auto;
