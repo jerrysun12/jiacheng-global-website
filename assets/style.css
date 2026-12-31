@@ -36,3 +36,9 @@ main p strong{font-weight:650;color:var(--navy)}.hero-copy>p{line-height:1.9}.se
  .warehouse-lead>.warehouse-photo img{height:auto}
  .warehouse-lead>.warehouse-photo figcaption{position:static;padding-bottom:14px}
 }
+
+/* Show the full warehouse frontage in the wide homepage banner. */
+.hero-visual .warehouse-photo img {
+  height: auto;
+  aspect-ratio: 1816 / 866;
+}
