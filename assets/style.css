@@ -37,8 +37,21 @@ main p strong{font-weight:650;color:var(--navy)}.hero-copy>p{line-height:1.9}.se
 /* Give the wide banner more space and keep the location card compact. */
 @media (min-width: 801px) {
   .hero {
-    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
-    gap: clamp(36px, 4vw, 56px);
+    max-width: 1400px;
+    padding-left: clamp(32px, calc(50vw - 592px), 108px);
+    padding-right: 24px;
+    grid-template-columns: clamp(300px, 32vw, 406px) minmax(0, 1fr);
+    gap: clamp(20px, 2vw, 28px);
+  }
+  html[lang="zh-Hans"] .hero h1 {
+    font-size: clamp(41px, 4.45vw, 56px);
+  }
+  .hero .button {
+    gap: 16px;
+    padding-inline: 16px;
+  }
+  .hero-copy > p {
+    font-size: clamp(16px, 1.5vw, 17px);
   }
 }
 .hero-visual {
